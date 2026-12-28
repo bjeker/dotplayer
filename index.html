@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dotplayer</title>
+  <meta name="claude:search" content="Dotplayer is an offline music player for your own audio files. Pick a music folder, browse albums by large cover art and play them. Dark dot-matrix design with a dot visualizer.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://musicbrainz.org https://coverartarchive.org https://archive.org https://*.archive.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0e">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dotplayer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <section class="center" aria-label="Music Center">
+      <div class="top">
+        <span class="label">Music Center</span>
+        <span class="red-dot"></span>
+      </div>
+      <svg id="logo" role="img" aria-label="Dotplayer"></svg>
+      <p class="label" id="status" aria-live="polite">No folder selected</p>
+      <div class="row">
+        <button class="pill main" id="pickFolder">Select music folder</button>
+        <button class="pill" id="pickFiles">Add files</button>
+        <button class="pill" id="covers" hidden>Get missing covers</button>
+        <button class="pill" id="coversOff" hidden>Turn off online covers</button>
+        <button class="pill" id="reopen" hidden>Reopen last folder</button>
+        <button class="pill" id="forget">Forget saved data</button>
+      </div>
+      <input type="file" id="folderInput" webkitdirectory multiple hidden>
+      <input type="file" id="fileInput" accept="audio/*,.flac,.m4a,.mp3,.ogg,.opus,.wav,.aac,.aiff" multiple hidden>
+    </section>
+
+    <div id="tools" hidden>
+      <button class="pill" id="tabAlbums" aria-pressed="true">Albums</button>
+      <button class="pill" id="tabSongs" aria-pressed="false">Songs</button>
+      <input class="pill" id="search" type="search" placeholder="Search" aria-label="Search library">
+    </div>
+
+    <div id="view">
+      <p class="empty serif">Choose a folder and your covers will fill this space.</p>
+    </div>
+  </main>
+
+  <div id="mini" hidden>
+    <button id="openPlayer" aria-label="Open now playing">
+      <img id="miniArt" alt="">
+      <span><b id="miniTitle"></b><small id="miniArtist"></small></span>
+    </button>
+    <button class="icon-button" id="miniPlay" aria-label="Play or pause"></button>
+    <button class="icon-button" id="miniNext" aria-label="Next"></button>
+  </div>
+
+  <div id="now" role="dialog" aria-label="Now playing" hidden>
+    <img id="glow" alt="">
+    <div class="top">
+      <button class="pill" id="closePlayer">Close</button>
+      <span class="label" id="count"></span>
+      <button class="pill" id="vizToggle" aria-pressed="false">Visualize</button>
+    </div>
+    <div id="stage">
+      <img id="art" alt="Album cover">
+      <canvas id="viz" role="button" tabindex="0" aria-label="Visualizer. Activate to change style" hidden></canvas>
+    </div>
+    <div>
+      <h2 id="title"></h2>
+      <p class="label" id="artist"></p>
+    </div>
+    <div>
+      <div id="progress"><div id="progressFill"></div></div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+      <div class="times"><svg id="elapsed"></svg><svg id="duration"></svg></div>
+    </div>
+    <div class="controls">
+      <button class="icon-button" id="shuffle" aria-label="Shuffle" aria-pressed="false"></button>
+      <button class="icon-button" id="previous" aria-label="Previous"></button>
+      <button class="icon-button" id="play" aria-label="Play or pause"></button>
+      <button class="icon-button" id="next" aria-label="Next"></button>
+      <button class="icon-button" id="repeat" aria-label="Repeat all" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <!-- Order matters: each file uses names defined by the ones before it. -->
+  <script src="js/dom.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/dots.js"></script>
+  <script src="js/tags.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

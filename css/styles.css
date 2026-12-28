@@ -1,0 +1,387 @@
+/* ---------- Theme and base ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0f0f0e;
+  --card: #1b1a18;
+  --ink: #f1eee6;
+  --mute: #9b978d;
+  --line: #f1eee626;
+  --dot: #f1eee61c;
+  --accent: #d97757;
+  --red: #d71921;
+  --serif: 'Tiempos Text', Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--bg);
+}
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 14px 14px;
+  font:
+    15px/1.4 ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.label {
+  color: var(--mute);
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.serif,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+/* ---------- Shared controls ---------- */
+.pill {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+.pill.main,
+.pill[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* ---------- Music Center panel ---------- */
+main {
+  max-width: 980px;
+  margin: auto;
+  padding: calc(20px + env(safe-area-inset-top)) 18px calc(130px + env(safe-area-inset-bottom));
+}
+.center {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+.red-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+#logo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 14px 0;
+  fill: var(--ink);
+}
+
+/* ---------- Library ---------- */
+#tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+#search {
+  flex: 1;
+  min-width: 140px;
+  background: var(--card);
+  outline-offset: 2px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px 16px;
+}
+.album {
+  min-width: 0;
+  text-align: left;
+}
+.album img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px -14px #000a;
+  transition: transform 0.2s;
+}
+.album:hover img {
+  transform: translateY(-4px);
+}
+.album b,
+.track b {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.album b {
+  margin-top: 9px;
+  font: 17px var(--serif);
+}
+.album span,
+.track span span {
+  color: var(--mute);
+  font-size: 13px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 4px;
+  text-align: left;
+  border-bottom: 1px dashed var(--line);
+}
+.track img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.track > span {
+  flex: 1;
+  min-width: 0;
+}
+.track.on b {
+  color: var(--accent);
+}
+.album-header {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin: 12px 0 14px;
+}
+.album-header img {
+  width: 40%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.album-header > div {
+  flex: 1;
+  min-width: 0;
+}
+.album-header .pill {
+  padding: 9px 14px;
+}
+.empty {
+  padding: 30px 10px;
+  color: var(--mute);
+  text-align: center;
+}
+
+/* ---------- Mini player ---------- */
+#mini {
+  position: fixed;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 700px;
+  margin: auto;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+#mini img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+#openPlayer {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+}
+#openPlayer > span {
+  min-width: 0;
+}
+#openPlayer b,
+#openPlayer small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#openPlayer small {
+  opacity: 0.65;
+}
+
+/* ---------- Now playing ---------- */
+#now {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  padding: calc(14px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+#now > * {
+  width: 100%;
+  max-width: 440px;
+}
+#now > :not(#glow) {
+  position: relative;
+}
+#now > #glow {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(60px) saturate(1.5);
+  opacity: 0.28;
+  pointer-events: none;
+}
+#now > #stage {
+  flex: none;
+  aspect-ratio: 1;
+  max-width: min(440px, 56vh);
+  margin: 12px auto 20px;
+}
+#art,
+#viz {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+}
+#art {
+  object-fit: cover;
+  box-shadow: 0 30px 60px -30px #000c;
+}
+#viz {
+  background: #0a0a09;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+#title {
+  font-size: 27px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* The dotted bar is decoration; an invisible range input on top handles seeking. */
+#progress {
+  height: 8px;
+  margin: 18px 0 -19px;
+  background: radial-gradient(circle, var(--mute) 1.5px, transparent 2px) 0 0 / 10px 8px;
+  pointer-events: none;
+}
+#progressFill {
+  width: 0;
+  height: 8px;
+  background: radial-gradient(circle, var(--accent) 3.5px, transparent 4px) 0 0 / 10px 8px;
+}
+#seek {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 30px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+#progress:has(~ #seek:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  fill: var(--ink);
+}
+.times svg {
+  height: 18px;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+#play {
+  width: 76px;
+  height: 76px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.controls [aria-pressed='true'] {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
